@@ -25,7 +25,7 @@
       <form id="registrationForm" novalidate>
         <div class="panel panel-default mb-4">
           <div class="panel-heading">
-            <h4>Contact Person Details</h4>
+            <h4>Purchase Details</h4>
           </div>
           <div class="panel-body">
             <div class="row mb-3">

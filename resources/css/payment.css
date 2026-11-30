@@ -119,6 +119,22 @@
     margin-top: 14px;
 }
 
+.pay-phone-input {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.pay-phone-input select {
+    flex: 0 0 115px;
+    width: 115px;
+}
+
+.pay-phone-input input {
+    flex: 1;
+    min-width: 0;
+}
+
 /* Single User & Order Summary specific classes */
 .pay-order-summary-heading {
     border-bottom: 1px solid #ddd;

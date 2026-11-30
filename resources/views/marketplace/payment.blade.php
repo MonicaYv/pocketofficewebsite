@@ -100,13 +100,19 @@
                                      <div class="col-sm-6">
                                          <div class="form-group">
                                              <label>Company Number</label>
-                                             <input type="text" class="form-control" id="companyNumber"
-                                                 placeholder="98765XXXXX" maxlength="15" inputmode="numeric"
-                                                 autocomplete="off" />
+                                             <div class="pay-phone-input">
+                                                 <select class="form-control" id="companyCountryCode"
+                                                    name="companyCountryCode" aria-label="Company country code">
+                                                    <option value="">Code</option>
+                                                 </select>
+                                                 <input type="tel" class="form-control" id="companyNumber"
+                                                    placeholder="98765XXXXX" maxlength="15" inputmode="numeric"
+                                                    autocomplete="off" />
+                                             </div>
                                              <span class=" glyphicon form-control-feedback" id="companyNumber-icon"></span>
                                              <span class="help-block text-danger pay-err-text"
                                                  id="companyNumber-err">
-                                                 Enter valid 10-15 digit mobile number
+                                                 Select country code and enter a valid 10-15 digit mobile number
                                              </span>
                                          </div>
                                      </div>
@@ -143,7 +149,7 @@
                          <!-- contact person -->
                          <div class="panel panel-default mb-4">
                              <div class="panel-heading">
-                                 <h4>Contact Person Details </h4>
+                                 <h4>Purchase Details </h4>
                              </div>
                              <div class="panel-body">
                                  <div class="row mb-3">
@@ -177,12 +183,18 @@
                                      <div class="col-sm-6">
                                          <div class="form-group has-feedback">
                                              <label>Phone Number <span class="req">*</span></label>
-                                             <input type="tel" class="form-control" id="phone"
-                                                 placeholder="98765XXXXX" maxlength="15" inputmode="numeric"
-                                                 autocomplete="off" />
+                                             <div class="pay-phone-input">
+                                                 <select class="form-control" id="phoneCountryCode"
+                                                     name="phoneCountryCode" aria-label="Phone country code">
+                                                     <option value="">Code</option>
+                                                 </select>
+                                                 <input type="tel" class="form-control" id="phone"
+                                                     placeholder="98765XXXXX" maxlength="15" inputmode="numeric"
+                                                     autocomplete="off" />
+                                             </div>
                                              <span class=" glyphicon form-control-feedback" id="phone-icon"></span>
                                              <span class="help-block text-danger pay-err-text" id="phone-err">
-                                                 Enter valid 10-15 digit mobile number
+                                                 Select country code and enter a valid 10-15 digit mobile number
                                              </span>
                                          </div>
                                      </div>

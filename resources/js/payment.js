@@ -1,4 +1,54 @@
 document.addEventListener("DOMContentLoaded", function () {
+    function initializeCountryCodeSelects() {
+        const selects = [
+            document.getElementById("companyCountryCode"),
+            document.getElementById("phoneCountryCode"),
+        ].filter(Boolean);
+
+        if (!selects.length) {
+            return;
+        }
+
+        fetch("/assets/data/country-code.json")
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Failed to load country codes");
+                }
+                return response.json();
+            })
+            .then((countries) => {
+                selects.forEach((select) => {
+                    countries.forEach((country) => {
+                        const option = document.createElement("option");
+                        option.value = country.dial_code;
+                        option.textContent = `${country.code} (${country.dial_code})`;
+                        option.dataset.countryCode = country.code;
+                        select.appendChild(option);
+                    });
+
+                    const defaultOption = Array.from(select.options).find(
+                        (option) => option.dataset.countryCode === "US",
+                    );
+                    if (defaultOption) {
+                        select.value = defaultOption.value;
+                    }
+                });
+            })
+            .catch((error) => console.error(error));
+    }
+
+    function getFullPhoneNumber(inputId, countryCodeId) {
+        const countryCode =
+            document.getElementById(countryCodeId)?.value.trim() || "";
+        const phone =
+            document.getElementById(inputId)?.value.replace(/\D/g, "").trim() ||
+            "";
+
+        return countryCode && phone ? `${countryCode} ${phone}` : phone;
+    }
+
+    initializeCountryCodeSelects();
+
     function formatIndianNumber(value) {
         const number = Math.round(Number(value) || 0);
         return number.toLocaleString("en-IN");
@@ -620,9 +670,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const companyNumber =
                 document.getElementById("companyNumber")?.value.trim() || "";
+            const companyCountryCode =
+                document.getElementById("companyCountryCode")?.value.trim() || "";
 
-            if (!validateCompanyNumber(companyNumber)) {
-                showError("companyNumber", "Enter valid phone number");
+            if (!companyCountryCode || !validateCompanyNumber(companyNumber)) {
+                showError(
+                    "companyNumber",
+                    "Select country code and enter valid phone number",
+                );
                 valid = false;
             } else {
                 hideError("companyNumber");
@@ -708,9 +763,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const phone = document.getElementById("phone")?.value.trim() || "";
+        const phoneCountryCode =
+            document.getElementById("phoneCountryCode")?.value.trim() || "";
 
-        if (!validatePhone(phone)) {
-            showError("phone", "Enter valid phone number");
+        if (!phoneCountryCode || !validatePhone(phone)) {
+            showError(
+                "phone",
+                "Select country code and enter valid phone number",
+            );
             valid = false;
         } else {
             hideError("phone");
@@ -1147,7 +1207,7 @@ document.addEventListener("DOMContentLoaded", function () {
             // CONTACT
             contactPerson: $("#contactPerson").val(),
             designation: $("#designation").val(),
-            phone: $("#phone").val(),
+            phone: getFullPhoneNumber("phone", "phoneCountryCode"),
             email: $("#userEmail").val(),
             username: $("#username").val(),
             term_condition: $("#terms").is(":checked") ? 1 : 0,
@@ -1186,7 +1246,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             company_number:
                 currentPlan.plan_type === "team"
-                    ? $("#companyNumber").val()
+                    ? getFullPhoneNumber("companyNumber", "companyCountryCode")
                     : "",
 
             company_email:
