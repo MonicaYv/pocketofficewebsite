@@ -221,6 +221,8 @@
                                                  id="username-err">
                                                  Username must contain letters, numbers, and underscores only
                                              </span>
+                                             <div id="username-suggestions" class="pay-username-suggestions"
+                                                 aria-live="polite" hidden></div>
                                          </div>
                                      </div>
                                  </div>

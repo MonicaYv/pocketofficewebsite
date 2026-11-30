@@ -1563,30 +1563,76 @@ document.addEventListener("DOMContentLoaded", function () {
     renderPlanData();
     scrollPlanIntoView(document.querySelector(".selected-plan-option.selected"));
 
-    //check box for existing username
-    $("#username").on("change keyup", function () {
-        let username = $(this).val().trim();
+    // Check username availability and offer verified available alternatives.
+    let usernameCheckTimer;
+    let usernameCheckRequest;
 
-        if (username == "") {
-            $("#username-err").hide().text("");
+    function clearUsernameSuggestions() {
+        $("#username-suggestions").prop("hidden", true).empty();
+    }
+
+    function renderUsernameSuggestions(suggestions) {
+        const container = $("#username-suggestions");
+        container.empty();
+
+        if (!suggestions?.length) {
+            container.prop("hidden", true);
             return;
         }
 
-        $.ajax({
-            url: "/check-username",
-            type: "POST",
-            data: {
-                username: username,
-                _token: $('meta[name="csrf-token"]').attr("content"),
-            },
-            success: function (response) {
-                if (response.exists) {
-                    $("#username-err").show().text("Username already exists.");
-                } else {
-                    $("#username-err").hide().text("");
-                }
-            },
+        container.append(document.createTextNode("Try an available username: "));
+        suggestions.forEach(function (suggestion) {
+            $("<button>", {
+                type: "button",
+                class: "pay-username-suggestion",
+                text: suggestion,
+            }).attr("data-username", suggestion).appendTo(container);
         });
+        container.prop("hidden", false);
+    }
+
+    $("#username").on("input", function () {
+        const username = $(this).val().trim();
+        clearTimeout(usernameCheckTimer);
+        usernameCheckRequest?.abort();
+
+        if (username == "") {
+            $("#username-err").hide().text("");
+            clearUsernameSuggestions();
+            return;
+        }
+
+        if (!validateUsername(username)) {
+            clearUsernameSuggestions();
+            return;
+        }
+
+        usernameCheckTimer = setTimeout(function () {
+            usernameCheckRequest = $.ajax({
+                url: "/check-username",
+                type: "POST",
+                data: {
+                    username: username,
+                    _token: $('meta[name="csrf-token"]').attr("content"),
+                },
+                success: function (response) {
+                    // Ignore a response if the user has typed something else since.
+                    if ($("#username").val().trim() !== username) return;
+
+                    if (response.exists) {
+                        $("#username-err").show().text("Username already exists.");
+                        renderUsernameSuggestions(response.suggestions);
+                    } else {
+                        $("#username-err").hide().text("");
+                        clearUsernameSuggestions();
+                    }
+                },
+            });
+        }, 300);
+    });
+
+    $("#username-suggestions").on("click", ".pay-username-suggestion", function () {
+        $("#username").val($(this).data("username")).trigger("input").focus();
     });
 
     //check box for existing username
