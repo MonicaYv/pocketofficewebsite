@@ -1233,12 +1233,44 @@ class UserLicensePlansController extends Controller
     //on change username check for ajax
     public function checkUsername(Request $request)
     {
+        $request->validate([
+            'username' => ['required', 'string', 'max:30', 'regex:/^[A-Za-z0-9_]+$/'],
+        ]);
+
+        $username = trim($request->username);
         $exists = DB::table('users')
-            ->where('username', $request->username)
+            ->where('username', $username)
             ->exists();
 
+        $suggestions = [];
+
+        if ($exists) {
+            // Keep room for the suffix so every suggestion respects maxlength=30.
+            $base = substr($username, 0, 25);
+            $candidates = [];
+
+            for ($number = 1; $number <= 30; $number++) {
+                $candidates[] = $base . $number;
+                $candidates[] = $base . '_' . $number;
+            }
+
+            $takenUsernames = DB::table('users')
+                ->whereIn('username', $candidates)
+                ->pluck('username')
+                ->map(fn ($takenUsername) => strtolower($takenUsername))
+                ->all();
+
+            $suggestions = collect($candidates)
+                ->reject(fn ($candidate) => in_array(strtolower($candidate), $takenUsernames, true))
+                ->unique(fn ($candidate) => strtolower($candidate))
+                ->take(4)
+                ->values()
+                ->all();
+        }
+
         return response()->json([
-            'exists' => $exists
+            'exists' => $exists,
+            'suggestions' => $suggestions,
         ]);
     }
 
