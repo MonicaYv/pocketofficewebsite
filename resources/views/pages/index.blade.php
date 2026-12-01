@@ -11,75 +11,48 @@
 @section('structured-data')
     @verbatim
         {
-        "@context": "https://schema.org",
-        "@type": ["WebPage", "SoftwareApplication"],
-        "name": "Pocket Office",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web Browser",
-        "browserRequirements": "Requires modern web browser",
-        "url": "https://pocket-office.ai/",
-        "description": "Pocket Office is an AI-enabled browser-based cloud desktop workspace that gives teams secure access to
-        files, apps, collaboration tools, and productivity software from anywhere.",
-        "inLanguage": "en",
-        "image": "https://pocket-office.ai/assets/img/Hero-Section.webp",
-        "featureList": [
-        "Browser-based cloud desktop",
-        "Secure file access and sharing",
-        "Collaboration tools",
-        "AI-ready productivity workspace",
-        "No installation required"
-        ],
-        "publisher": {
-        "@type": "Organization",
-        "name": "Pocket Office",
-        "url": "https://pocket-office.ai/",
-        "logo": {
-        "@type": "ImageObject",
-        "url": "https://pocket-office.ai/assets/img/logo/pocket-office-tm-final-logo.png"
-        }
-        },
-        "offers": {
-        "@type": "Offer",
-        "priceCurrency": "USD",
-        "price": "0",
-        "category": "Cloud desktop software"
-        }
+            "@context": "https://schema.org",
+            "@type": ["WebPage", "SoftwareApplication"],
+            "name": "Pocket Office",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web Browser",
+            "browserRequirements": "Requires modern web browser",
+            "url": "https://pocket-office.ai/",
+            "description": "Pocket Office is an AI-enabled browser-based cloud desktop workspace that gives teams secure access to files, apps, collaboration tools, and productivity software from anywhere.",
+            "inLanguage": "en",
+            "image": "https://pocket-office.ai/assets/img/Hero-Section.webp",
+            "featureList": [
+                "Browser-based cloud desktop",
+                "Secure file access and sharing",
+                "Collaboration tools",
+                "AI-ready productivity workspace",
+                "No installation required"
+            ],
+            "publisher": {
+                "@type": "Organization",
+                "name": "Pocket Office",
+                "url": "https://pocket-office.ai/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://pocket-office.ai/assets/img/logo/pocket-office-tm-final-logo.png"
+                }
+            },
+            "offers": {
+                "@type": "Offer",
+                "priceCurrency": "USD",
+                "price": "0",
+                "category": "Cloud desktop software"
+            }
         }
     @endverbatim
 @endsection
+
 @section('preload')
     <link rel="preload" href="{{ asset('assets/img/Hero-Section.webp') }}" as="image" type="image/webp"
         imagesrcset="{{ asset('assets/img/hero_section_mob.webp') }} 1080w, {{ asset('assets/img/Hero-Section.webp') }} 2500w"
         imagesizes="(max-width: 768px) 100vw, 1200px" fetchpriority="high">
 @endsection
-@section('styles')
-    <style>
-        @font-face {
-            font-family: "Font Awesome 6 Free Swap";
-            font-style: normal;
-            font-weight: 900;
-            font-display: swap;
-            src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-solid-900.woff2") format("woff2");
-        }
 
-        @font-face {
-            font-family: "Font Awesome 6 Brands Swap";
-            font-style: normal;
-            font-weight: 400;
-            font-display: swap;
-            src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-brands-400.woff2") format("woff2");
-        }
-
-        .fa,
-        .fa-solid {
-            font-family: "Font Awesome 6 Free Swap" !important;
-        }
-
-        .fa-brands {
-            font-family: "Font Awesome 6 Brands Swap" !important;
-        }
-    </style>
-@endsection
 @section('content')
     <!-- header area start -->
     <section class="hero-header">
