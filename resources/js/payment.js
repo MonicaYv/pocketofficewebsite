@@ -1631,6 +1631,10 @@ document.addEventListener("DOMContentLoaded", function () {
         $("#username-suggestions").prop("hidden", true).empty();
     }
 
+    function clearUsernameAvailability() {
+        $("#username-availability").prop("hidden", true).text("");
+    }
+
     function renderUsernameSuggestions(suggestions) {
         const container = $("#username-suggestions");
         container.empty();
@@ -1640,7 +1644,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        container.append(document.createTextNode("Try an available username: "));
+        container.append(document.createTextNode("Available suggestions: "));
         suggestions.forEach(function (suggestion) {
             $("<button>", {
                 type: "button",
@@ -1658,14 +1662,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (username == "") {
             $("#username-err").hide().text("");
+            clearUsernameAvailability();
             clearUsernameSuggestions();
             return;
         }
 
         if (!validateUsername(username)) {
+            clearUsernameAvailability();
             clearUsernameSuggestions();
             return;
         }
+
+        clearUsernameAvailability();
 
         usernameCheckTimer = setTimeout(function () {
             usernameCheckRequest = $.ajax({
@@ -1681,11 +1689,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     if (response.exists) {
                         $("#username-err").show().text("Username already exists.");
-                        renderUsernameSuggestions(response.suggestions);
+                        clearUsernameAvailability();
                     } else {
                         $("#username-err").hide().text("");
-                        clearUsernameSuggestions();
+                        $("#username-availability")
+                            .text('Username "' + username + '" is available.')
+                            .prop("hidden", false);
                     }
+
+                    renderUsernameSuggestions(response.suggestions);
                 },
             });
         }, 300);
