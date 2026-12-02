@@ -4,12 +4,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 
-@if (request()->is('/'))
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" data-async-css>
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
-@else
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-@endif
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
@@ -24,7 +19,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     @vite(["resources/css/bootstrap.min.css", "resources/css/themify-icons.css", "resources/css/line-awesome.min.css", "resources/css/flaticon.css", "resources/css/style.css", "resources/css/responsive.css", "resources/css/enquiry.css"])
 @else
-    @vite(["resources/css/bootstrap.min.css", "resources/css/themify-icons.css", "resources/css/style.css", "resources/css/responsive.css"])
+    @vite(["resources/css/bootstrap.min.css", "resources/css/themify-icons.css", "resources/css/style.css", "resources/css/responsive.css", "resources/css/enquiry.css"])
 @endif
 
 <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" type="image/x-icon">
