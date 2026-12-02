@@ -338,6 +338,18 @@
     font-size: 13px;
 }
 
+.pay-username-availability {
+    margin-top: 6px;
+    color: #16a34a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pay-username-availability::before {
+    content: "\2713";
+    margin-right: 5px;
+}
+
 .pay-username-suggestion {
     margin: 6px 6px 0 0;
     padding: 5px 10px;
