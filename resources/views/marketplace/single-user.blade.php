@@ -400,11 +400,11 @@
       </span>
     </div>
 
-    <span
+    {{-- <span
       class="help-block text-danger pay-err-text"
       id="payError">
       Please fix the errors above before proceeding.
-    </span>
+    </span> --}}
 
     <div class="pay-amount-box">
       <span class="text-muted pay-amount-label">Amount to pay</span>
