@@ -106,13 +106,13 @@
                                                     <option value="">Code</option>
                                                  </select>
                                                  <input type="tel" class="form-control" id="companyNumber"
-                                                    placeholder="98765XXXXX" maxlength="15" inputmode="numeric"
+                                                    placeholder="9876543210" maxlength="10" inputmode="numeric"
                                                     autocomplete="off" />
                                              </div>
                                              <span class=" glyphicon form-control-feedback" id="companyNumber-icon"></span>
                                              <span class="help-block text-danger pay-err-text"
                                                  id="companyNumber-err">
-                                                 Select country code and enter a valid 10-15 digit mobile number
+                                                 Enter a valid 10-digit mobile number
                                              </span>
                                          </div>
                                      </div>
@@ -189,12 +189,12 @@
                                                      <option value="">Code</option>
                                                  </select>
                                                  <input type="tel" class="form-control" id="phone"
-                                                     placeholder="98765XXXXX" maxlength="15" inputmode="numeric"
+                                                     placeholder="9876543210" maxlength="10" inputmode="numeric"
                                                      autocomplete="off" />
                                              </div>
                                              <span class=" glyphicon form-control-feedback" id="phone-icon"></span>
                                              <span class="help-block text-danger pay-err-text" id="phone-err">
-                                                 Select country code and enter a valid 10-15 digit mobile number
+                                                 Enter a valid 10-digit mobile number
                                              </span>
                                          </div>
                                      </div>

@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
 
                     const defaultOption = Array.from(select.options).find(
-                        (option) => option.dataset.countryCode === "US",
+                        (option) => option.dataset.countryCode === "IN",
                     );
                     if (defaultOption) {
                         select.value = defaultOption.value;
@@ -630,11 +630,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function validatePhone(phone) {
-        return /^[0-9]{10,15}$/.test(phone);
+        return /^[0-9]{10}$/.test(phone);
     }
 
     function validateCompanyNumber(companyNumber) {
-        return /^[0-9]{10,15}$/.test(companyNumber);
+        return /^[0-9]{10}$/.test(companyNumber);
     }
 
     function validateUsername(username) {
@@ -673,10 +673,15 @@ document.addEventListener("DOMContentLoaded", function () {
             const companyCountryCode =
                 document.getElementById("companyCountryCode")?.value.trim() || "";
 
-            if (!companyCountryCode || !validateCompanyNumber(companyNumber)) {
+            if (
+                companyNumber !== "" &&
+                (!companyCountryCode || !validateCompanyNumber(companyNumber))
+            ) {
                 showError(
                     "companyNumber",
-                    "Select country code and enter valid phone number",
+                    companyCountryCode
+                        ? "Enter a valid 10-digit mobile number"
+                        : "Select country code",
                 );
                 valid = false;
             } else {
@@ -769,7 +774,11 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!phoneCountryCode || !validatePhone(phone)) {
             showError(
                 "phone",
-                "Select country code and enter valid phone number",
+                !phoneCountryCode
+                    ? "Select country code"
+                    : phone === ""
+                      ? "Phone number is required"
+                      : "Enter a valid 10-digit mobile number",
             );
             valid = false;
         } else {
@@ -788,7 +797,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const email = document.getElementById("userEmail")?.value.trim() || "";
 
         if (!validateEmail(email)) {
-            showError("userEmail", "Enter valid email");
+            showError(
+                "userEmail",
+                email === "" ? "Email address is required" : "Enter a valid email address",
+            );
             valid = false;
         } else {
             hideError("userEmail");
@@ -800,7 +812,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!validateUsername(username)) {
             showError(
                 "username",
-                "Username must contain letters, numbers, and underscores only",
+                username === ""
+                    ? "Username is required"
+                    : "Username must contain letters, numbers, and underscores only",
             );
 
             valid = false;
@@ -1310,7 +1324,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // LIVE VALIDATION
     // PHONE
     document.getElementById("phone")?.addEventListener("input", function () {
-        this.value = this.value.replace(/\D/g, "").slice(0, 15);
+        this.value = this.value.replace(/\D/g, "").slice(0, 10);
 
         if (validatePhone(this.value)) {
             hideError("phone");
@@ -1414,7 +1428,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document
         .getElementById("companyNumber")
         ?.addEventListener("input", function () {
-            this.value = this.value.replace(/\D/g, "").slice(0, 15);
+            this.value = this.value.replace(/\D/g, "").slice(0, 10);
 
             if (validatePhone(this.value)) {
                 hideError("companyNumber");
@@ -1711,8 +1725,7 @@ document.addEventListener("DOMContentLoaded", function () {
     $("#userEmail").on("change keyup", function () {
         let userEmail = $(this).val().trim();
 
-        if (userEmail == "") {
-            $("#userEmail-err").hide().text("");
+        if (!validateEmail(userEmail)) {
             return;
         }
 
@@ -1724,10 +1737,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 _token: $('meta[name="csrf-token"]').attr("content"),
             },
             success: function (response) {
+                if ($("#userEmail").val().trim() !== userEmail) {
+                    return;
+                }
+
                 if (response.exists) {
                     $("#userEmail-err").show().text("Email already exists.");
                 } else {
-                    $("#userEmail-err").hide().text("");
+                    hideError("userEmail");
                 }
             },
         });
