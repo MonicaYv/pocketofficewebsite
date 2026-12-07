@@ -29,11 +29,15 @@ class ContentSecurityPolicy
                 . "https://cdnjs.cloudflare.com "
                 . "https://fonts.googleapis.com "
                 . "https://unpkg.com "
-                . "https://cdn.jsdelivr.net",
+                . "https://cdn.jsdelivr.net "
+                . "'sha256-XHJhfbSQDWYxvVdI3xdaIFDSM5oSM14AIeMaU/GSndA='",
+
+            "style-src-attr 'unsafe-inline'",
 
             "font-src 'self' "
                 . "https://fonts.gstatic.com "
                 . "https://cdnjs.cloudflare.com "
+                . "https://cdn.jsdelivr.net "
                 . "data:",
 
             "img-src 'self' data: blob: https:",
@@ -43,7 +47,9 @@ class ContentSecurityPolicy
                 . "https://analytics.google.com "
                 . "https://www.googletagmanager.com "
                 . "https://cloudflareinsights.com "
-                . "https://static.cloudflareinsights.com",
+                . "https://static.cloudflareinsights.com "
+                . "https://cdn.jsdelivr.net "
+                . "https://cdnjs.cloudflare.com",
 
             "frame-src 'self' "
                 . "https://www.googletagmanager.com "
