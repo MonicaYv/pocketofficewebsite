@@ -1,3 +1,4 @@
+
 <?php
 
 namespace App\Http\Middleware;
@@ -13,7 +14,6 @@ class ContentSecurityPolicy
         $response = $next($request);
 
         $directives = [
-
             "default-src 'self'",
 
             // JavaScript
@@ -27,7 +27,7 @@ class ContentSecurityPolicy
                 . "https://ajax.cloudflare.com "
                 . "https://unpkg.com",
 
-            // CSS - compatibility with inline styles
+            // CSS
             "style-src 'self' 'unsafe-inline' "
                 . "https://cdnjs.cloudflare.com "
                 . "https://fonts.googleapis.com "
@@ -35,16 +35,18 @@ class ContentSecurityPolicy
                 . "https://cdn.jsdelivr.net",
 
             // Fonts
-            "font-src 'self' "
+            "font-src 'self' data: "
                 . "https://fonts.gstatic.com "
                 . "https://cdnjs.cloudflare.com "
-                . "https://cdn.jsdelivr.net "
-                . "data:",
+                . "https://cdn.jsdelivr.net",
 
-            // Images
-            "img-src 'self' data: blob: https:",
+            // Images - restricted to trusted sources
+            "img-src 'self' data: blob: "
+                . "https://www.facebook.com "
+                . "https://www.google-analytics.com "
+                . "https://static.cloudflareinsights.com",
 
-            // API, AJAX and tracking requests
+            // AJAX / API / Analytics
             "connect-src 'self' "
                 . "https://www.google-analytics.com "
                 . "https://analytics.google.com "
@@ -53,21 +55,18 @@ class ContentSecurityPolicy
                 . "https://static.cloudflareinsights.com "
                 . "https://cdn.jsdelivr.net "
                 . "https://cdnjs.cloudflare.com "
-                . "https://www.facebook.com/tr/",
+                . "https://www.facebook.com",
 
-            // Embedded frames
+            // Frames
             "frame-src 'self' "
                 . "https://www.googletagmanager.com "
                 . "https://www.youtube.com "
                 . "https://www.facebook.com",
 
-            // Security restrictions
+            // Security
             "object-src 'none'",
             "base-uri 'self'",
-
-            // Allow Facebook Pixel form submission
-            "form-action 'self' https://www.facebook.com/tr/",
-
+            "form-action 'self' https://www.facebook.com",
             "frame-ancestors 'self'",
         ];
 
