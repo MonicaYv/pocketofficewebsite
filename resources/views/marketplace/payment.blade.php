@@ -231,7 +231,7 @@
                                              <span class=" glyphicon form-control-feedback" id="username-icon"></span>
                                              <span class="help-block text-danger pay-err-text"
                                                  id="username-err">
-                                                 Username must contain letters, numbers, and underscores only
+                                                 Username must contain letters and numbers only. Underscores are not allowed
                                              </span>
                                              <div id="username-availability" class="pay-username-availability"
                                                  role="status" aria-live="polite" hidden></div>

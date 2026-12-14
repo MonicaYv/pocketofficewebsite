@@ -638,7 +638,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function validateUsername(username) {
-        return /^[A-Za-z0-9_]+$/.test(username);
+        return /^[A-Za-z0-9]+$/.test(username);
     }
 
     function validateContactPerson(name) {
@@ -814,7 +814,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "username",
                 username === ""
                     ? "Username is required"
-                    : "Username must contain letters, numbers, and underscores only",
+                    : "Username must contain letters and numbers only. Underscores are not allowed",
             );
 
             valid = false;
@@ -1342,7 +1342,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // USERNAME
     document.getElementById("username")?.addEventListener("input", function () {
-        this.value = this.value.replace(/[^A-Za-z0-9_]/g, "");
+        this.value = this.value.replace(/[^A-Za-z0-9]/g, "");
 
         if (validateUsername(this.value.trim())) {
             hideError("username");

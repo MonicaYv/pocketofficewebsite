@@ -616,6 +616,12 @@ class UserLicensePlansController extends Controller
     //save payment-------------------------------------------    
     public function saveUserPayment(Request $request)
     {
+        $request->validate([
+            'username' => ['required', 'string', 'max:30', 'regex:/^[A-Za-z0-9]+$/'],
+        ], [
+            'username.regex' => 'Username must contain letters and numbers only. Underscores are not allowed.',
+        ]);
+
         $paymentLockKey = $this->getPaymentLockKey($request);
 
         if (!Cache::add($paymentLockKey, 'processing', now()->addMinutes(2))) {
@@ -1234,7 +1240,9 @@ class UserLicensePlansController extends Controller
     public function checkUsername(Request $request)
     {
         $request->validate([
-            'username' => ['required', 'string', 'max:30', 'regex:/^[A-Za-z0-9_]+$/'],
+            'username' => ['required', 'string', 'max:30', 'regex:/^[A-Za-z0-9]+$/'],
+        ], [
+            'username.regex' => 'Username must contain letters and numbers only. Underscores are not allowed.',
         ]);
 
         $username = trim($request->username);
@@ -1248,7 +1256,6 @@ class UserLicensePlansController extends Controller
 
         for ($number = 1; $number <= 30; $number++) {
             $candidates[] = $base . $number;
-            $candidates[] = $base . '_' . $number;
         }
 
         $takenUsernames = DB::table('users')
